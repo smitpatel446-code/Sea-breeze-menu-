@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sea Breeze – Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #05091a;
+    --deep-navy: #070c22;
+    --mid-navy: #0d1535;
+    --navy-light: #141e45;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f2dfa0;
+    --white: #f9f5ee;
+    --cream: #ede5d3;
+    --muted: #a09480;
+    --wave: #1a2660;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── Bokeh Particle Background ─── */
+  .bokeh-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bokeh-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 90%, rgba(201,168,76,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 50% at 50% 50%, rgba(13,21,53,0.8) 0%, transparent 100%);
+  }
+
+  .bokeh-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.55) 0%, transparent 70%);
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.15; transform: scale(0.85); }
+    100% { opacity: 0.65; transform: scale(1.15); }
+  }
+
+  /* ─── Cover Page ─── */
+  .cover {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(5,9,26,0.2) 0%, rgba(5,9,26,0.55) 40%, rgba(5,9,26,0.85) 100%),
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23070c22"/><circle cx="200" cy="150" r="3" fill="%23c9a84c" opacity="0.4"/><circle cx="400" cy="80" r="2" fill="%23c9a84c" opacity="0.3"/><circle cx="600" cy="200" r="4" fill="%23c9a84c" opacity="0.5"/><circle cx="900" cy="100" r="2" fill="%23c9a84c" opacity="0.35"/><circle cx="1100" cy="180" r="3" fill="%23c9a84c" opacity="0.4"/><circle cx="150" cy="400" r="2" fill="%23c9a84c" opacity="0.25"/><circle cx="750" cy="350" r="3" fill="%23c9a84c" opacity="0.4"/><circle cx="1050" cy="420" r="4" fill="%23c9a84c" opacity="0.3"/></svg>');
+    background-size: cover;
+    z-index: -1;
+  }
+
+  /* Fairy lights string */
+  .fairy-lights {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    z-index: 2;
+  }
+  .fairy-wire {
+    position: absolute;
+    top: 20px; left: -5%; right: -5%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.15), rgba(201,168,76,0.3), rgba(201,168,76,0.15), transparent);
+    filter: blur(0.5px);
+  }
+  .fairy-light {
+    position: absolute;
+    top: 18px;
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: radial-gradient(circle at 50% 40%, #fff8c0, #f0c840);
+    box-shadow: 0 0 6px 3px rgba(240,200,64,0.5), 0 0 12px 4px rgba(240,200,64,0.25);
+    animation: lightPulse var(--dur, 2s) ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes lightPulse {
+    0% { opacity: 0.6; box-shadow: 0 0 6px 3px rgba(240,200,64,0.4), 0 0 12px 4px rgba(240,200,64,0.2); }
+    100% { opacity: 1; box-shadow: 0 0 10px 5px rgba(240,200,64,0.7), 0 0 20px 8px rgba(240,200,64,0.35); }
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 3;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-logo-circle {
+    width: 160px;
+    height: 160px;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    position: relative;
+    animation: logoSpin 20s linear infinite;
+  }
+  @keyframes logoSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .cover-logo-inner {
+    width: 140px;
+    height: 140px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: logoSpin 20s linear infinite reverse;
+  }
+  .cover-logo-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    text-shadow: 0 0 20px rgba(201,168,76,0.5);
+    line-height: 1;
+  }
+
+  .cover-tagline-top {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(64px, 10vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    color: var(--white);
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    margin-bottom: 6px;
+  }
+  .cover-title span {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--cream);
+    opacity: 0.85;
+    margin-bottom: 28px;
+  }
+
+  .gold-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+  }
+  .gold-divider-wide {
+    width: 240px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+  }
+
+  .wave-divider {
+    margin: 16px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0.5;
+  }
+  .wave-divider svg { color: var(--gold); }
+
+  .cover-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-pale);
+    opacity: 0.85;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-qr {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+  }
+  .cover-qr-box {
+    width: 60px; height: 60px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+  }
+  .qr-grid {
+    width: 44px; height: 44px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 2px;
+  }
+  .qr-cell {
+    background: var(--gold);
+    border-radius: 1px;
+  }
+  .cover-qr span {
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ─── Page Separator ─── */
+  .page-break { height: 80px; background: var(--navy); position: relative; z-index: 1; }
+
+  /* ─── Section Layout ─── */
+  .menu-page {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .section-num {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .section-title-en {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  /* ─── Menu Item ─── */
+  .menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    transition: background 0.3s;
+    position: relative;
+  }
+  .menu-item:hover { background: rgba(201,168,76,0.03); margin: 0 -12px; padding: 18px 12px; border-radius: 6px; }
+  .menu-item:last-child { border-bottom: none; }
+
+  .item-left { min-width: 0; }
+
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 5px;
+    line-height: 1.2;
+  }
+
+  .item-desc {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  .item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gold-light);
+    white-space: nowrap;
+    text-align: right;
+    align-self: center;
+    min-width: 80px;
+  }
+
+  .chef-special {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chef-special::before {
+    content: '★ CHEF\'S SPECIAL';
+    position: absolute;
+    top: 10px; right: 14px;
+    font-family: 'Jost', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+  .chef-special .item-name { color: var(--gold-pale); }
+
+  /* ─── Two-Column Grid ─── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 48px;
+  }
+  @media (max-width: 680px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .cover-title { font-size: 52px; }
+    .menu-page { padding: 40px 20px; }
+  }
+
+  /* ─── Sub-section ─── */
+  .sub-section {
+    margin-bottom: 40px;
+  }
+  .sub-title {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sub-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.15), transparent);
+  }
+
+  /* ─── Decorative Wave ─── */
+  .wave-sep {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin: 8px 0;
+    opacity: 0.2;
+  }
+
+  /* ─── Footer ─── */
+  .menu-footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px 60px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    margin: 20px 40px 0;
+  }
+  .menu-footer p {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .footer-wave {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-top: 12px;
+  }
+
+  /* ─── Section Divider between menu sections ─── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 40px 0;
+    opacity: 0.4;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .section-divider::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .section-divider-gem {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ─── Top nav dots ─── */
+  .nav-dots {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,9,26,0.85);
+    backdrop-filter: blur(12px);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .nav-dot {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .nav-dot:hover {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Bokeh background -->
+<div class="bokeh-bg"></div>
+
+<!-- ══════════════ COVER ══════════════ -->
+<div class="cover" id="cover">
+  <!-- Fairy lights top -->
+  <div class="fairy-lights">
+    <div class="fairy-wire"></div>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-logo-circle">
+      <div class="cover-logo-inner">
+        <div class="cover-logo-symbol">SB</div>
+      </div>
+    </div>
+
+    <div class="cover-tagline-top">Est. 2024 &nbsp;·&nbsp; Rooftop Dining</div>
+
+    <div class="cover-title">Sea<br><span>Breeze</span></div>
+    <div class="cover-subtitle">Restaurant & Lounge</div>
+
+    <div class="wave-divider">
+      <svg width="180" height="18" viewBox="0 0 180 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 9 Q15 2 30 9 Q45 16 60 9 Q75 2 90 9 Q105 16 120 9 Q135 2 150 9 Q165 16 180 9" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        <path d="M0 14 Q15 7 30 14 Q45 21 60 14 Q75 7 90 14 Q105 21 120 14 Q135 7 150 14 Q165 21 180 14" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="cover-tagline">Experience the Taste of the Ocean Breeze</div>
+
+    <div class="gold-divider-wide" style="margin-top:32px;"></div>
+
+    <div class="cover-qr">
+      <div class="cover-qr-box">
+        <div class="qr-grid" id="qrGrid"></div>
+      </div>
+      <span>Scan for Digital Menu</span>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Nav -->
+<nav class="nav-dots">
+  <a href="#appetisers" class="nav-dot">Appetisers</a>
+  <a href="#soup-salad" class="nav-dot">Soup & Salad</a>
+  <a href="#veg-starters" class="nav-dot">Veg Starters</a>
+  <a href="#nonveg-starters" class="nav-dot">Non-Veg</a>
+  <a href="#main" class="nav-dot">Main Course</a>
+  <a href="#rice-breads" class="nav-dot">Rice & Breads</a>
+  <a href="#pasta-pizza" class="nav-dot">Pasta & Pizza</a>
+  <a href="#desserts" class="nav-dot">Desserts</a>
+</nav>
+
+<!-- ══════════════ APPETISERS ══════════════ -->
+<div class="menu-page reveal" id="appetisers">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">Appetisers</div>
+    <div class="section-title-en">To Begin With</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="menu-grid">
+    <div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Papad (Roasted / Fried)</div>
+          <div class="item-desc">3 Pieces — Crispy lentil wafers, roasted or fried, lightly seasoned for a perfect crunchy start.</div>
+        </div>
+        <div class="item-price">₹100</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Masala Papad (Roasted / Fried)</div>
+          <div class="item-desc">3 Pieces — Crispy Papad topped with finely chopped onions, tomatoes, herbs, and tangy spices.</div>
+        </div>
+        <div class="item-price">₹200</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Peanut Chaat</div>
+          <div class="item-desc">Roasted peanuts mixed with onions, tomatoes, green chilies, cilantro, and tangy chaat masala.</div>
+        </div>
+        <div class="item-price">₹200</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Chana Chaat</div>
+          <div class="item-desc">Boiled chickpeas mixed with onions, tomatoes, cucumbers, and aromatic spices.</div>
+        </div>
+        <div class="item-price">₹275</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Aloo Chaat</div>
+          <div class="item-desc">Boiled potato mixed with onions, tomatoes, cucumbers, and aromatic spices.</div>
+        </div>
+        <div class="item-price">₹275</div>
+      </div>
+    </div>
+    <div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Crispy Nachos</div>
+          <div class="item-desc">Tortilla chips piled high with melted cheese, beans, and salsa.</div>
+        </div>
+        <div class="item-price">₹350</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Cheese Chilli Toast (4 Piece)</div>
+          <div class="item-desc">Crispy bread topped with grated cheese, green chillies, and butter, then grilled until bubbly.</div>
+        </div>
+        <div class="item-price">₹350</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Garlic Bread — Plain or Cheese (6 Piece)</div>
+          <div class="item-desc">Slathered in butter, minced garlic, and herbs / Cheese.</div>
+        </div>
+        <div class="item-price">₹499</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">French Fries (Salted / Peri Peri)</div>
+          <div class="item-desc">Potatoes cut into strips, deep-fried until golden and crispy outside with a soft interior.</div>
+        </div>
+        <div class="item-price">₹250</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ SOUP & SALAD ══════════════ -->
+<div class="menu-page reveal" id="soup-salad">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">Soup & Salad</div>
+    <div class="section-title-en">Fresh & Wholesome</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="sub-section">
+    <div class="sub-title">Soups</div>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Cream Soup</div>
+            <div class="item-desc">Chicken / Vegetable / Mushroom / Tomato — Rich, thick, creamy texture, finished with cream.</div>
+          </div>
+          <div class="item-price">₹300</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Choice of Oriental Soup</div>
+            <div class="item-desc">Manchow / Hot & Sour / Lemon Coriander / Sweet Corn — Veg & Chicken.</div>
+          </div>
+          <div class="item-price">₹300</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Clear Soup — Veg / Chicken</div>
+            <div class="item-desc">Seasoned simply with salt, pepper, and soy sauce or aromatics.</div>
+          </div>
+          <div class="item-price">₹300</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Shorba — Tomato / Chicken</div>
+            <div class="item-desc">Thin soup originating from Mughal cuisine, with an aromatic blend of spices.</div>
+          </div>
+          <div class="item-price">₹300</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <div class="sub-title">Salads</div>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Garden Fresh Green Salad</div>
+            <div class="item-desc">Sliced cucumbers, tomatoes, carrots, onion, and lemon.</div>
+          </div>
+          <div class="item-price">₹250</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Caesar Salad (Veg / Chicken)</div>
+            <div class="item-desc">Crisp romaine lettuce, croutons, Parmesan, tossed in a creamy, savoury dressing.</div>
+          </div>
+          <div class="item-price">₹275</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Greek Salad</div>
+            <div class="item-desc">Tomatoes, cucumbers, bell peppers, Kalamata olives, and a block of feta cheese.</div>
+          </div>
+          <div class="item-price">₹275</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Sprouts Salad</div>
+            <div class="item-desc">Germinated legumes with fresh chopped vegetables, leafy herbs, and a tangy dressing.</div>
+          </div>
+          <div class="item-price">₹300</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Apple Walnut Salad</div>
+            <div class="item-desc">Crisp, refreshing dish featuring tart-sweet apples and toasted walnuts.</div>
+          </div>
+          <div class="item-price">₹300</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Chicken Tikka Salad</div>
+            <div class="item-desc">Smoky, spiced, yogurt-marinated grilled chicken with fresh, crunchy vegetables.</div>
+          </div>
+          <div class="item-price">₹375</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ VEG STARTERS ══════════════ -->
+<div class="menu-page reveal" id="veg-starters">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">Veg Starters</div>
+    <div class="section-title-en">Garden Favourites</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="menu-grid">
+    <div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Hara Bhara Kebab (8 Pieces)</div>
+          <div class="item-desc">Deep fried patties of green peas and potatoes, seasoned with spices.</div>
+        </div>
+        <div class="item-price">₹400</div>
+      </div>
+      <div class="menu-item chef-special">
+        <div class="item-left">
+          <div class="item-name">Paneer Tikka — Malai, Pahadi, Achari, Thecha (8 Pieces)</div>
+          <div class="item-desc">Paneer, bell peppers, and onions marinated in spiced yogurt, grilled to smoky perfection.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Soya Chaap — Malai, Pahadi, Achari (8 Pieces)</div>
+          <div class="item-desc">Soya chaap sticks marinated in thick yogurt, spices, and mustard oil, grilled in a tandoor.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Tandoori Broccoli (White or Red Marination)</div>
+          <div class="item-desc">Broccoli florets in spiced yogurt, grilled until tender with charred edges.</div>
+        </div>
+        <div class="item-price">₹550</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Tandoori Mushroom</div>
+          <div class="item-desc">Button mushrooms filled with spiced paneer, coated in tandoori marinade, charred until smoky.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Tandoori Baby Corn</div>
+          <div class="item-desc">Tender baby corn in spiced hung yogurt, charred to smoky perfection.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Veg Platter</div>
+          <div class="item-desc">Assortment of kebabs: brown paneer, mushroom, Hara Bhara Kebab, dahi ke kebab.</div>
+        </div>
+        <div class="item-price">₹950</div>
+      </div>
+    </div>
+    <div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Veg Manchurian</div>
+          <div class="item-desc">Deep-fried vegetable dumplings tossed in a savoury, tangy, slightly spicy soy-based sauce.</div>
+        </div>
+        <div class="item-price">₹400</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Kung Pao Potato</div>
+          <div class="item-desc">Shallow-fried potato cubes tossed in a sweet, tangy, and spicy soy-based sauce.</div>
+        </div>
+        <div class="item-price">₹399</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Kung Pao Paneer / Paneer Chilli</div>
+          <div class="item-desc">Shallow-fried cottage cheese cubes tossed in a sweet, tangy, and spicy soy-based sauce.</div>
+        </div>
+        <div class="item-price">₹425</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Mushroom Chilli</div>
+          <div class="item-desc">Crispy, batter-fried mushrooms tossed in a spicy, tangy, slightly sweet soy-garlic sauce.</div>
+        </div>
+        <div class="item-price">₹425</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Crispy Veg</div>
+          <div class="item-desc">Mixed vegetables coated in spiced corn flour, deep-fried until golden, tossed with Indo-Chinese sauce.</div>
+        </div>
+        <div class="item-price">₹400</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Crispy Corn Salt & Pepper</div>
+          <div class="item-desc">Corn in corn flour, fried golden, tossed with ginger, garlic, green chilies, and bold seasonings.</div>
+        </div>
+        <div class="item-price">₹400</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Veg Spring Roll (8 Pieces)</div>
+          <div class="item-desc">Golden-brown deep-fried wrapper filled with stir-fried julienned vegetables.</div>
+        </div>
+        <div class="item-price">₹400</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Cheese Balls (8 Pieces)</div>
+          <div class="item-desc">Mixture of softened cream cheese, shredded hard cheese, seasonings, herbs and spices.</div>
+        </div>
+        <div class="item-price">₹375</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ NON-VEG STARTERS ══════════════ -->
+<div class="menu-page reveal" id="nonveg-starters">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">Non-Veg Starters</div>
+    <div class="section-title-en">From the Grill & Wok</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="menu-grid">
+    <div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Chicken Spring Roll (8 Pieces)</div>
+          <div class="item-desc">Crispy, deep-fried wrapper filled with seasoned shredded chicken, vegetable, and spices.</div>
+        </div>
+        <div class="item-price">₹500</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Chicken Chilli / Kung Pao Chicken</div>
+          <div class="item-desc">Crispy, battered chicken wok-tossed with soy sauce, green chillies, garlic, ginger, and peppers.</div>
+        </div>
+        <div class="item-price">₹500</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Chicken Lollipop (6 Pieces)</div>
+          <div class="item-desc">Deep fried wings of chicken in lollipop shape.</div>
+        </div>
+        <div class="item-price">₹550</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Golden Fried Chicken</div>
+          <div class="item-desc">Crispy, crunchy golden-brown exterior with a succulent, tender, and juicy interior.</div>
+        </div>
+        <div class="item-price">₹500</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Chilli Prawns</div>
+          <div class="item-desc">Crispy, golden-fried prawns tossed in a fiery, savoury, and fragrant sauce.</div>
+        </div>
+        <div class="item-price">₹799</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Prawns Salt & Pepper</div>
+          <div class="item-desc">Succulent prawns seasoned with salt, pepper, and aromatic spices.</div>
+        </div>
+        <div class="item-price">₹825</div>
+      </div>
+    </div>
+    <div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Tandoori Chicken (Half / Full)</div>
+          <div class="item-desc">Smoky, tender, and charred exterior — marinated with yoghurt and Indian spices.</div>
+        </div>
+        <div class="item-price">₹525 / ₹950</div>
+      </div>
+      <div class="menu-item chef-special">
+        <div class="item-left">
+          <div class="item-name">Chicken Tikka — Angara, Pahadi, Afgani, Malai, Thecha</div>
+          <div class="item-desc">Boneless chicken marinated in yogurt and aromatic spices — smoky, tender, and slightly charred.</div>
+        </div>
+        <div class="item-price">₹525</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Chicken Seekh Kebab</div>
+          <div class="item-desc">Minced chicken with herbs and spices, formed on skewers, grilled until tender and juicy.</div>
+        </div>
+        <div class="item-price">₹600</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Mutton Kebab — Seekh / Galauti (8 Pieces)</div>
+          <div class="item-desc">Minced mutton seasoned with aromatic herbs and spices, grilled / shallow fried until tender.</div>
+        </div>
+        <div class="item-price">₹750</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Surmai Tawa Fry (3 Pieces)</div>
+          <div class="item-desc">Kingfish marinated in vibrant spices, shallow-fried on a griddle to a crispy, golden-brown finish.</div>
+        </div>
+        <div class="item-price">₹750</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Prawns — Tawa Fry / Tandoori</div>
+          <div class="item-desc">Succulent prawns in a vibrant, spiced yogurt mixture — roasted or Tawa fried.</div>
+        </div>
+        <div class="item-price">₹825</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Fish Tikka — Basa (8 Pieces)</div>
+          <div class="item-desc">White basa fish fillets in spiced yogurt, grilled for a soft, delicate texture.</div>
+        </div>
+        <div class="item-price">₹650</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Pomfret — Tandoori / Tawa Fry (1 Piece)</div>
+          <div class="item-desc">Whole pomfret in spiced yogurt, grilled to smoky perfection or Tawa fried.</div>
+        </div>
+        <div class="item-price">₹750</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ MAIN COURSE ══════════════ -->
+<div class="menu-page reveal" id="main">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">Main Course</div>
+    <div class="section-title-en">The Heart of the Feast</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="sub-section">
+    <div class="sub-title">Vegetarian Specialties</div>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Kadhai Subz</div>
+            <div class="item-desc">Seasonal vegetables, bell peppers, and onions in a robust, tangy tomato-based gravy.</div>
+          </div>
+          <div class="item-price">₹400</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Vegetable Jalfrezi</div>
+            <div class="item-desc">Vibrant medley of vegetables stir-fried in a thick, tangy tomato gravy with mild spices.</div>
+          </div>
+          <div class="item-price">₹400</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Vegetable Keema Masala</div>
+            <div class="item-desc">Finely minced garden vegetables slow-cooked in a rich onion-tomato masala.</div>
+          </div>
+          <div class="item-price">₹400</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-item chef-special">
+          <div class="item-left">
+            <div class="item-name">Paneer Tikka Masala</div>
+            <div class="item-desc">Char-grilled cottage cheese in a creamy, spiced tomato-onion gravy, finished with butter.</div>
+          </div>
+          <div class="item-price">₹450</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Kadhai Special Paneer</div>
+            <div class="item-desc">Soft paneer with capsicum and onions in a bold, aromatic kadhai masala.</div>
+          </div>
+          <div class="item-price">₹450</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Paneer Makhani</div>
+            <div class="item-desc">Cottage cheese in a silky, buttery tomato and cashew gravy — mildly sweet and rich.</div>
+          </div>
+          <div class="item-price">₹450</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <div class="sub-title">Non-Vegetarian Delicacies</div>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-item chef-special">
+          <div class="item-left">
+            <div class="item-name">Silky Makhani Bliss (Murgh Makhani)</div>
+            <div class="item-desc">Tender grilled chicken in a luxurious, creamy tomato-based gravy enriched with butter.</div>
+          </div>
+          <div class="item-price">₹575</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Murgh Karahi</div>
+            <div class="item-desc">Karahi-style chicken with fresh tomatoes, ginger, garlic, and hand-ground spices.</div>
+          </div>
+          <div class="item-price">₹575</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Creamy Charred Chicken</div>
+            <div class="item-desc">Roasted marinated chicken in a smooth, creamy tomato gravy with smoky undertones.</div>
+          </div>
+          <div class="item-price">₹575</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Gavthi Swad (Country-Style Chicken Curry)</div>
+            <div class="item-desc">Authentic Maharashtra home-style chicken curry — thin, spicy, and full of rustic flavours.</div>
+          </div>
+          <div class="item-price">₹575</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Mutton Rogan Josh</div>
+            <div class="item-desc">Signature Kashmiri slow-cooked mutton in a rich, aromatic red gravy infused with traditional spices.</div>
+          </div>
+          <div class="item-price">₹750</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-left">
+            <div class="item-name">Basa Fish Curry</div>
+            <div class="item-desc">Tender basa fillets in a mildly spiced onion-tomato or coconut-based gravy.</div>
+          </div>
+          <div class="item-price">₹575</div>
+        </div>
+        <div class="menu-item chef-special">
+          <div class="item-left">
+            <div class="item-name">Prawn Balchao</div>
+            <div class="item-desc">Juicy prawns in a tangy and spicy coastal-style gravy with coconut, tomato, and tamarind.</div>
+          </div>
+          <div class="item-price">₹800</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ RICE & BREADS ══════════════ -->
+<div class="menu-page reveal" id="rice-breads">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">Rice & Breads</div>
+    <div class="section-title-en">From the Tandoor & Pot</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="menu-grid">
+    <div>
+      <div class="sub-title">Rice Preparations</div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Steamed Basmati Rice</div>
+          <div class="item-desc">Premium long-grain basmati rice, steamed to perfection.</div>
+        </div>
+        <div class="item-price">₹275</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Jeera Rice</div>
+          <div class="item-desc">Fragrant basmati rice tempered with cumin seeds and clarified butter.</div>
+        </div>
+        <div class="item-price">₹375</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Vegetable Pulao</div>
+          <div class="item-desc">Aromatic basmati rice cooked with seasonal vegetables and whole spices.</div>
+        </div>
+        <div class="item-price">₹400</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Vegetable Biryani</div>
+          <div class="item-desc">Layered basmati rice with spiced vegetables, slow-cooked to perfection and served with raita.</div>
+        </div>
+        <div class="item-price">₹499</div>
+      </div>
+      <div class="menu-item chef-special">
+        <div class="item-left">
+          <div class="item-name">Chicken Biryani</div>
+          <div class="item-desc">Fragrant basmati rice layered with marinated chicken and aromatic spices, served with raita.</div>
+        </div>
+        <div class="item-price">₹750</div>
+      </div>
+    </div>
+    <div>
+      <div class="sub-title">Indian Breads from Tandoor</div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Tandoori Roti (Butter / Plain)</div>
+          <div class="item-desc">Traditional whole wheat bread baked in a clay oven.</div>
+        </div>
+        <div class="item-price">₹75</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Missi Roti</div>
+          <div class="item-desc">Rustic gram flour bread infused with mild spices.</div>
+        </div>
+        <div class="item-price">₹100</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Naan (Butter / Plain)</div>
+          <div class="item-desc">Soft refined flour bread, baked in tandoor.</div>
+        </div>
+        <div class="item-price">₹110</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Garlic Naan (Plain / Cheese)</div>
+          <div class="item-desc">Naan flavoured with fresh garlic or stuffed with cheese.</div>
+        </div>
+        <div class="item-price">₹150</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Laccha Paratha</div>
+          <div class="item-desc">Layered whole wheat bread, crisp and flaky.</div>
+        </div>
+        <div class="item-price">₹110</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Roomali Roti</div>
+          <div class="item-desc">Thin, soft handkerchief-style flatbread, expertly cooked on an inverted griddle.</div>
+        </div>
+        <div class="item-price">₹110</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ PASTA & PIZZA ══════════════ -->
+<div class="menu-page reveal" id="pasta-pizza">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title">Pasta & Pizza</div>
+    <div class="section-title-en">Italian Selection</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="menu-grid">
+    <div>
+      <div class="sub-title">Pasta</div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Pasta Alfredo</div>
+          <div class="item-desc">Pasta tossed in a rich and creamy white sauce with subtle seasoning.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Pasta Arrabbiata</div>
+          <div class="item-desc">Pasta in a bold, spicy tomato sauce with garlic and herbs.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Pasta Pesto</div>
+          <div class="item-desc">Pasta coated in fresh basil pesto with a hint of olive oil and parmesan.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Spaghetti (Choice of Sauce)</div>
+          <div class="item-desc">Classic spaghetti with Aglio e Olio, Arrabbiata, or Alfredo sauce.</div>
+        </div>
+        <div class="item-price">₹450</div>
+      </div>
+    </div>
+    <div>
+      <div class="sub-title">Pizza (Regular / Wooden Fire)</div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Margherita Pizza</div>
+          <div class="item-desc">Classic Italian pizza topped with fresh tomato sauce and mozzarella cheese.</div>
+        </div>
+        <div class="item-price">₹499 / ₹699</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Classic Veg Pizza</div>
+          <div class="item-desc">Loaded with farm-fresh vegetables and melted cheese.</div>
+        </div>
+        <div class="item-price">₹550 / ₹900</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-left">
+          <div class="item-name">Tandoori Chicken Pizza</div>
+          <div class="item-desc">Fusion pizza topped with spiced tandoori chicken and Indian seasonings.</div>
+        </div>
+        <div class="item-price">₹650 / ₹899</div>
+      </div>
+      <div class="menu-item chef-special">
+        <div class="item-left">
+          <div class="item-name">Paneer Tikka Pizza</div>
+          <div class="item-desc">A flavourful combination of marinated paneer and Indian spices on a crisp base.</div>
+        </div>
+        <div class="item-price">₹699 / ₹799</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider reveal"><div class="section-divider-gem"></div></div>
+
+<!-- ══════════════ DESSERTS ══════════════ -->
+<div class="menu-page reveal" id="desserts">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title">Desserts</div>
+    <div class="section-title-en">A Sweet Ending</div>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div style="max-width:600px; margin: 0 auto;">
+    <div class="menu-item chef-special">
+      <div class="item-left">
+        <div class="item-name">Moong Dal Halwa</div>
+        <div class="item-desc">Slow-cooked lentil delicacy enriched with ghee, milk, and dry fruits — rich and aromatic.</div>
+      </div>
+      <div class="item-price">₹300</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Rasmalai</div>
+        <div class="item-desc">Soft cottage cheese dumplings in chilled saffron-infused milk, delicately flavoured with cardamom.</div>
+      </div>
+      <div class="item-price">₹400</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Tiramisu</div>
+        <div class="item-desc">Classic Italian dessert layered with coffee-soaked sponge and creamy mascarpone, dusted with cocoa.</div>
+      </div>
+      <div class="item-price">₹350</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Chocolate Brownie with Ice Cream (Sizzling / Plain)</div>
+        <div class="item-desc">Warm, fudgy chocolate brownie served with a scoop of creamy ice cream.</div>
+      </div>
+      <div class="item-price">₹400</div>
+    </div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Choice of Ice Cream</div>
+        <div class="item-desc">A selection of classic flavours served chilled for a refreshing finish.</div>
+      </div>
+      <div class="item-price">₹250</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="menu-footer reveal">
+  <div class="wave-divider" style="margin-bottom:20px; opacity:0.3;">
+    <svg width="200" height="18" viewBox="0 0 200 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 9 Q16.7 2 33.3 9 Q50 16 66.7 9 Q83.3 2 100 9 Q116.7 16 133.3 9 Q150 2 166.7 9 Q183.3 16 200 9" stroke="#c9a84c" stroke-width="1.2" fill="none"/>
+    </svg>
+  </div>
+  <p>All prices are exclusive of applicable taxes</p>
+  <p style="margin-top:4px; opacity:0.5;">Kindly inform our team of any dietary allergies or restrictions</p>
+  <div class="footer-wave" style="margin-top:20px;">Sea Breeze Restaurant & Lounge</div>
+  <p style="margin-top:6px; font-size:9px; opacity:0.4;">Experience the Taste of the Ocean Breeze</p>
+</div>
+
+<script>
+// Generate bokeh dots
+const bg = document.querySelector('.bokeh-bg');
+for (let i = 0; i < 60; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'bokeh-dot';
+  const size = Math.random() * 12 + 4;
+  dot.style.cssText = `
+    width: ${size}px; height: ${size}px;
+    left: ${Math.random() * 100}%;
+    top: ${Math.random() * 100}%;
+    --dur: ${2 + Math.random() * 4}s;
+    --delay: ${Math.random() * 4}s;
+    opacity: ${0.1 + Math.random() * 0.3};
+  `;
+  bg.appendChild(dot);
+}
+
+// Generate fairy lights
+const fairyLights = document.querySelector('.fairy-lights');
+const totalLights = 30;
+for (let i = 0; i < totalLights; i++) {
+  const light = document.createElement('div');
+  light.className = 'fairy-light';
+  light.style.cssText = `
+    left: ${(i / totalLights) * 100}%;
+    --dur: ${1.5 + Math.random() * 2}s;
+    --delay: ${Math.random() * 2}s;
+  `;
+  fairyLights.appendChild(light);
+}
+
+// Generate QR grid pattern
+const qrGrid = document.getElementById('qrGrid');
+const pattern = [
+  1,1,1,0,1, 0,1,0,1,0, 1,1,1,1,0, 0,1,0,1,1, 1,0,1,1,1
+];
+pattern.forEach(v => {
+  const cell = document.createElement('div');
+  if (v) cell.className = 'qr-cell';
+  qrGrid.appendChild(cell);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // stagger children
+      const items = e.target.querySelectorAll('.menu-item');
+      items.forEach((item, i) => {
+        item.style.transitionDelay = `${i * 0.04}s`;
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(12px)';
+        setTimeout(() => {
+          item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, 100 + i * 40);
+      });
+    }
+  });
+}, { threshold: 0.05 });
+reveals.forEach(r => observer.observe(r));
+
+// Smooth scroll for nav links
+document.querySelectorAll('.nav-dot').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const id = link.getAttribute('href').slice(1);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
